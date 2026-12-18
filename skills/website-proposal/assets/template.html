@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal for {{BUSINESS}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--canvas:#F5EFE2;--warm:#EFE6D2;--paper:#FAF6EC;--orange:#E8703A;--ink:#1A1714;--soft:#4A433C;--tape:#D9CBAE;--blue:#2B5F8A}
+@page{size:letter;margin:0.7in 0.75in;background:#F5EFE2}
+*{box-sizing:border-box}
+html{background:var(--canvas);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:400 11pt/1.55 Inter,Helvetica,Arial,sans-serif}
+h1,h2,h3{margin:0;color:var(--ink)}
+h2{break-after:avoid;font-weight:800;font-size:21pt;letter-spacing:-0.025em;line-height:1.1;margin:0 0 10pt}
+h3{font-weight:700;font-size:12pt;margin:0 0 5pt}
+p{margin:0 0 8pt}
+ul{margin:0;padding-left:16pt}
+li{margin-bottom:4pt}
+a{color:var(--blue)}
+strong{font-weight:700}
+
+/* cover */
+.cover{padding:0 0 18pt;margin-bottom:22pt;border-bottom:1.5px solid var(--tape)}
+.cover img{width:2.1in;margin:0 0 14pt;display:block}
+.cover .mid{margin-top:2pt}
+.cover h1{font-weight:900;font-size:30pt;letter-spacing:-0.03em;line-height:1.05}
+.cover .sub{font-weight:700;font-size:15pt;letter-spacing:-0.01em;color:var(--orange);margin-top:5pt}
+.cover .date{margin-top:6pt;color:var(--soft);font-size:11pt}
+.cover .parties{margin-top:16pt;display:grid;grid-template-columns:1fr 1fr;gap:16pt}
+.party{background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:11pt 14pt;line-height:1.45}
+.party .lbl{font-weight:600;font-size:9.5pt;color:var(--soft);margin-bottom:3pt}
+.party .name{font-weight:800;font-size:13.5pt;margin-bottom:2pt}
+
+section{margin-bottom:18pt}
+.rule{border:0;border-top:1.5px solid var(--tape);margin:0 0 22pt}
+.lead{font-size:12pt}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:6pt 0 0}
+.steps li{display:grid;grid-template-columns:40pt 1fr;gap:6pt;padding:9pt 0;border-top:1.5px solid var(--tape);margin:0;break-inside:avoid}
+.steps li:last-child{border-bottom:1.5px solid var(--tape)}
+.num{font-weight:900;font-size:24pt;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--orange)}
+
+/* included cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:13pt 15pt;break-inside:avoid}
+.card.wide{grid-column:1/-1}
+.card ul{padding-left:13pt}
+.card li{margin-bottom:3pt}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:4pt}
+th,td{text-align:left;padding:8pt 10pt;border-bottom:1.5px solid var(--tape);vertical-align:top}
+th{font-weight:600;font-size:9.5pt;color:var(--soft)}
+td:first-child{font-weight:700;width:34%}
+tr{break-inside:avoid}
+
+/* investment */
+.invest{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:20pt 22pt;break-inside:avoid}
+.price{font-weight:900;font-size:40pt;letter-spacing:-0.035em;line-height:1;margin:4pt 0 4pt}
+.price small{font-size:11pt;font-weight:600;letter-spacing:0;color:var(--soft);margin-left:6pt}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin:14pt 0}
+.pay div{background:var(--orange);border:1.5px solid var(--ink);border-radius:8px;padding:10pt 12pt;color:var(--ink)}
+.pay b{display:block;font-size:16pt;font-weight:800}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:14pt;margin-top:6pt}
+.keep{break-inside:avoid}
+.sign{margin-top:18pt;display:flex;align-items:center;gap:16pt}
+.sign img{width:1in;height:1in;border-radius:50%;object-fit:cover}
+.sign .n{font-weight:800;font-size:13pt}
+.foot{margin-top:26pt;padding-top:12pt;border-top:1.5px solid var(--tape);display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:9.5pt}
+.foot img{height:34pt}
+</style>
+</head>
+<body>
+
+<!-- Header: fill every placeholder in double braces. Keep this block as is otherwise. -->
+<div class="cover">
+  <img src="logo-top.png" alt="Mike Haslam Solutions">
+  <div class="mid">
+    <h1>Website Design and Development</h1>
+    <div class="sub">Proposal</div>
+    <div class="date">{{DATE}}</div>
+  </div>
+  <div class="parties">
+    <div class="party">
+      <div class="lbl">Prepared for</div>
+      <div class="name">{{OWNER_FULL_NAME}}</div>
+      {{BUSINESS}}<br>{{STREET}}<br>{{CITY_STATE_ZIP}}
+    </div>
+    <div class="party">
+      <div class="lbl">Prepared by</div>
+      <div class="name">Mike Haslam</div>
+      Mike Haslam Solutions<br>Long Beach, CA<br>562-897-0737<br>mike@mikehaslam.com
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>The goal</h2>
+  <p class="lead">{{OWNER_FIRST_NAME}}, thanks for taking the time to walk me through where you want {{BUSINESS_SHORT}} headed.</p>
+  <p>{{WHO_THEY_WANT_AND_WHO_THEY_DONT}}</p>
+  <p>{{HOW_THE_SITE_DOES_IT}}</p>
+</section>
+
+<section>
+  <h2>How we'll get there</h2>
+  <p>Every step gets your sign-off before we move to the next one.</p>
+  <ol class="steps">
+    <li><span class="num">1</span><div><strong>Ideal customer profile.</strong> We figure out exactly who we're talking to: their job, what they care about, and what makes them pick one {{BUSINESS_TYPE_WORD}} over another.</div></li>
+    <li><span class="num">2</span><div><strong>Copywriting.</strong> I write every page for that person, in plain language they trust.</div></li>
+    <li><span class="num">3</span><div><strong>Design.</strong> You see the look and layout as we go along.</div></li>
+    <li><span class="num">4</span><div><strong>Build.</strong> {{BUILD_STEP_TEXT}}</div></li>
+    <li><span class="num">5</span><div><strong>Launch.</strong> We point your domain to the new site and make sure everything works.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What's included</h2>
+  <div class="grid">
+    <!-- Cards go here, copied from references/modules.md: standard cards always, optional cards only when included.
+         Use class="card wide" for a card that should span both columns (Spam protection, Search engines). -->
+    {{CARDS}}
+  </div>
+</section>
+
+<section class="keep">
+  <h2>How it's built</h2>
+  <table>
+    <thead><tr><th>Piece</th><th>What it means for you</th></tr></thead>
+    <tbody>
+      {{STACK_ROWS}}
+    </tbody>
+  </table>
+</section>
+
+<section class="keep">
+  <h2>Hosting</h2>
+  <p>No monthly hosting fees. Your site runs on Cloudflare's free plan.</p>
+  <p>Your only ongoing cost is your yearly domain renewal, which you already pay.</p>
+</section>
+
+<section>
+  <h2>Investment</h2>
+  <div class="invest">
+    <div class="price">$1,450<small>one-time</small></div>
+    <div class="pay">
+      <div><b>$250</b>Deposit to get started</div>
+      <div><b>$1,200</b>Balance due at launch</div>
+    </div>
+    <p>No retainers. No monthly fees.</p>
+    <p><strong>How to pay:</strong> Zelle to mike.emorn@gmail.com works best for me, but I'm open to other options.</p>
+    <div class="promise">
+      <div><h3>We'll get it right</h3>We'll go through as many rounds of revisions as it takes until you're happy with it.</div>
+      <div><h3>Small changes after launch are free</h3>If you need a small update down the road, just let me know. No charge. A small change is anything that takes up to an hour of my time.</div>
+    </div>
+  </div>
+</section>
+
+<section class="keep">
+  <h2>What I'll need from you</h2>
+  <p>Not much to start.</p>
+  <ul>
+    <li><strong>A short questionnaire.</strong> I'll send it over. It covers your requirements, {{QUESTIONNAIRE_TOPICS}} and a few questions about your best customers.</li>
+    <li><strong>A few free accounts.</strong> I'll walk you through signing up. It takes a few minutes.</li>
+  </ul>
+</section>
+
+<section class="keep">
+  <h2>Next step</h2>
+  <p>Once you approve this proposal and the deposit is in, I'll send the questionnaire and we'll get started.</p>
+  <p>Thanks again, {{OWNER_FIRST_NAME}}. Looking forward to building this with you.</p>
+  <div class="sign"><img src="mike.jpg" alt="Mike Haslam"><div><div class="n">Mike Haslam</div>Mike Haslam Solutions<br>562-897-0737<br>mike@mikehaslam.com</div></div>
+</section>
+
+</body>
+</html>
